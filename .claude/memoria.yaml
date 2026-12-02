@@ -1,0 +1,59 @@
+# Perfil de memória do projeto — lido pelo lastro (plugin lastro) e pelos hooks.
+# O bundle segue o OKF v0.2 (SPEC.md de GoogleCloudPlatform/open-knowledge-format, commit ad30107).
+# Mudar tipo, campo ou regra aqui é mudança de formato: registre uma Decisao antes.
+okf_version: "0.2"
+okf_spec_commit: ad30107
+bundle: knowledge
+prefixo: mem_                       # campos que o OKF não define levam este prefixo
+
+revisores: [human:vitware]           # únicos que podem carimbar `verified`
+donos: [human:vitware, process:memoria]
+campos_base: [type, title, description, dono]
+
+tipos:
+  Atividade:  {pasta: atividades, titulo: Atividades, exige: [mem_status, mem_escopo], uso: "trabalho a fazer, fazendo ou feito — o estado mora no arquivo"}
+  Runbook:    {pasta: runbooks,   titulo: Runbooks,   uso: "como fazer algo, passo a passo, repetível"}
+  Resolucao:  {pasta: resolucoes, titulo: Resoluções, uso: "problema que aconteceu: sintoma, causa, solução"}
+  Analise:    {pasta: analises,   titulo: Análises,   exige: [sources], uso: "conclusão tirada de dados coletados"}
+  Componente: {pasta: ambiente,   titulo: Ambiente,   exige: [sources, stale_after], uso: "peça do ambiente e sua configuração vigente"}
+  Baseline:   {pasta: baselines,  titulo: Baselines,  exige: [sources, stale_after, mem_janela], uso: "métrica de referência medida numa janela"}
+  Decisao:    {pasta: decisoes,   titulo: Decisões,   nome_com_data: true, uso: "o que foi decidido ou autorizado, quando e por quê"}
+  Estado:     {arquivo: estado.md, uso: "onde o projeto está agora — curto, importado pelo CLAUDE.md"}
+
+estado: {arquivo: estado.md, max_linhas: 60, max_bytes: 8000}
+log:
+  max_linha: 400
+  rotulos: [Criação, Atualização, Descoberta, Decisão, Mudança no ambiente, Resolução, Conclusão, Remoção, Rotação]
+
+# Ações que mudam o ambiente: casadas pelo hook PostToolUse e cobradas no fim do turno.
+captura:
+  bash:                             # o que MUDA a TV (ADB) neste projeto
+    - '\badb\b.*\bshell\b.*\bpm\s+(disable|disable-user|enable|install|uninstall|clear|trim-caches|grant|revoke|hide|unhide|suspend|unsuspend|set-home-activity)\b'
+    - '\badb\b.*\bshell\b.*\bcmd\s+package\s+(set-home-activity|install|uninstall|disable|enable|clear|compile|bg-dexopt-job)\b'
+    - '\badb\b.*\bshell\b.*\bsettings\s+(put|delete|reset)\b'
+    - '\badb\b.*\bshell\b.*\b(setprop|reboot|svc|wm\s+(size|density))\b'
+    - '\badb\b.*\bshell\b.*\bam\s+(force-stop|kill-all|start\b.*-c\s+android\.intent\.category\.HOME)'
+    - '\badb\b(\s+-s\s+\S+)?\s+(install|install-multiple|uninstall|reboot|push|root|remount|tcpip)\b'
+    - '\brestaurar\.sh\b'
+    - '\bgit\s+push\b'
+  # Todo `sudo` é capturado, exceto o que só lê (lista padrão do lastro). Domínio próprio:
+  # sudo: {leitura_extra: ['zabbix_get', 'pg_autoctl\s+show']}; desligar: sudo: false.
+  sudo: true
+  ignorar:
+    - '\s--help\b'
+  ferramentas: []                   # regex de nome de ferramenta MCP que muda o ambiente
+
+stop: {exigir_commit: false}
+
+# Commit automático no fim de cada turno: só com o lint limpo, só destes caminhos, e recusado se
+# houver credencial. A mensagem vem das linhas novas do log.
+git:
+  commit_automatico: true
+  push: true
+  caminhos: [knowledge, CLAUDE.md, .claude/memoria.yaml, .claude/settings.json, .claude/rules, dados, debloat-aiwa-ktc.txt, restaurar.sh]
+
+# Arquivos KEY=VALOR com credenciais (fora do git). O agente não os lê nem referencia, e qualquer
+# valor secreto deles que aparecer numa saída é removido antes de chegar ao modelo.
+segredos:
+  arquivos: []                      # ex.: ['~/.meu-projeto/*.env']
+modulos: []                         # opcional: [certificados]

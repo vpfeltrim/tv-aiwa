@@ -1,0 +1,13 @@
+# lastro: captura bruta, local
+.claude/memoria/pendente.jsonl
+.claude/memoria/diario/
+.claude/memoria/ancoras-avisadas.json
+.claude/memoria/retrato.json
+.claude/settings.local.json
+
+# fora do git (repositório público)
+# APKs copiados da TV: software de terceiros (KTC/Google)
+apks-da-tv/
+*.apk
+# clone de https://github.com/Gathin23/cleanyourtv (tem o próprio git)
+cleanyourtv/

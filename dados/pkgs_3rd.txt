@@ -1,0 +1,8 @@
+package:com.crunchyroll.crunchyroid
+package:com.alphainventor.filemanager
+package:com.wbd.stream
+package:com.google.android.videos
+package:org.videolan.vlc
+package:com.goodtoolapps.zeus
+package:com.valvesoftware.steamlink
+package:com.disney.disneyplus

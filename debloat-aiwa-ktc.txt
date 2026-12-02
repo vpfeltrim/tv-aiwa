@@ -1,0 +1,19 @@
+# Aiwa AWS-TV-50-BL-02-A = KTC zhongshan, KTC_AIWA_4K_SA_21V2, Android TV 11 (MT7632)
+# Base: cleanyourtv examples/siragon-58da7000 (mesma placa). Só DESATIVA (pm disable-user --user 0).
+# MANTIDOS a pedido: YouTube Music, Prime Video. Mantidos pelo perfil: Assistente, Chromecast, Netflix, Play Store, TV ao vivo, HDMI, KTC factory.
+tv.anoki.acr.controller
+com.cltv.fast
+com.google.android.tvrecommendations
+com.google.android.feedback
+com.google.android.partnersetup
+android.autoinstalls.config.ktc.pai
+com.google.android.videos
+com.google.android.play.games
+fusion.android.tv.demo
+com.google.android.backdrop
+com.google.android.syncadapters.calendar
+com.android.printspooler
+com.android.wallpaperbackup
+# Item 14 (tela inicial) fica fora até você decidir:
+# com.google.android.tungsten.setupwraith
+# com.google.android.tvlauncher
