@@ -50,7 +50,7 @@ stop: {exigir_commit: false}
 git:
   commit_automatico: true
   push: true
-  caminhos: [knowledge, CLAUDE.md, .claude/memoria.yaml, .claude/settings.json, .claude/rules, dados, debloat-aiwa-ktc.txt, restaurar.sh]
+  caminhos: [knowledge, CLAUDE.md, .claude/memoria.yaml, .claude/settings.json, .claude/rules, dados, debloat-aiwa-ktc.txt, restaurar.sh, HISTORICO.md, .gitignore]
 
 # Arquivos KEY=VALOR com credenciais (fora do git). O agente não os lê nem referencia, e qualquer
 # valor secreto deles que aparecer numa saída é removido antes de chegar ao modelo.

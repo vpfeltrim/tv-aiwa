@@ -1,6 +1,16 @@
 # tv-aiwa
 
-(Uma linha dizendo o que é o projeto.)
+Otimização da TV Aiwa AWS-TV-50-BL-02-A (KTC `zhongshan`, Android TV 11) pela rede, por ADB, sem root.
+Responder em português do Brasil.
+
+## Regras do usuário
+
+- Nada é aplicado na TV sem ele pedir. Analisar primeiro e mostrar o que vai mudar antes de aplicar.
+- Apps: **só desativar** (`pm disable-user --user 0`), **nunca desinstalar**.
+- Antes de mudar uma configuração, gravar o valor atual em `dados/`. Um item por vez, conferindo Home,
+  TV ao vivo, HDMI e memória depois de cada um.
+- Este projeto não usa as skills nem os hooks do `sgo-gen`.
+- O repositório git é público: APKs da TV e o clone do CleanYourTV ficam fora dele (`.gitignore`).
 
 ## Leia primeiro
 
