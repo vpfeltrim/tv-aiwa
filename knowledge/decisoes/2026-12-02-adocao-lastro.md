@@ -20,6 +20,7 @@ Pedido do usuário em 2026-12-02: instalar o lastro e usar o repositório `git@g
   disable/enable/install/trim-caches, `cmd package set-home-activity`, `settings put/delete`,
   `setprop`/`reboot`, `adb install/uninstall/push`, `restaurar.sh` e `git push`. Leituras (`get`, `list`,
   `dumpsys`) não entram.
+  Comandos do próprio `lastro` são ignorados (o motivo do `consolidar` citava `git push` e virava falso positivo).
 - **Git:** commit e push automáticos no fim do turno, com `dados/`, `debloat-aiwa-ktc.txt` e `restaurar.sh`
   incluídos.
 

@@ -1,0 +1,13 @@
+tv.anoki.acr.controller
+com.cltv.fast
+com.google.android.tvrecommendations
+com.google.android.feedback
+com.google.android.partnersetup
+android.autoinstalls.config.ktc.pai
+com.google.android.videos
+com.google.android.play.games
+fusion.android.tv.demo
+com.google.android.backdrop
+com.google.android.syncadapters.calendar
+com.android.printspooler
+com.android.wallpaperbackup

@@ -1,3 +1,7 @@
+# Atividades — backlog
+
+* [Repetir a otimização na TV Aiwa de 32" da mãe (outra casa)](/atividades/tv-mae-32.md) - Kit em kit-tv-mae/ (script, APK, lista e passo a passo) para aplicar na TV de 32" da mãe, que fica em outra casa, por um notebook com adb.
+
 # Atividades — concluido
 
 * [Animações do sistema em 0.5](/atividades/animacoes-0-5.md) - Passar window, transition e animator scale para 0.5, deixando a navegação mais rápida.

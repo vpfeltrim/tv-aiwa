@@ -24,8 +24,10 @@ de standby foi [resolvido](/resolucoes/led-standby.md).
 
 ## Próximo passo
 
-Reiniciar a TV e conferir que a Home continua no `com.gathin.tvhome` (o `setupwraith` pode tomá-la), que a
-TV ao vivo e o HDMI funcionam e o quanto de memória fica livre. Depois, usar a TV no dia a dia e ver se ficou rápida.
+- Reboot conferido: a Home nova se mantém e a memória livre ficou em 825 MB com 1 min ligada. Usar no dia a dia
+  e ver se ficou rápida. O `animator_duration_scale` volta a 0.6 a cada reboot ([animações](/atividades/animacoes-0-5.md)).
+- [TV de 32" da mãe](/atividades/tv-mae-32.md), em outra casa: o kit em `kit-tv-mae/` está pronto. Quando o
+  usuário voltar com a pasta `dados-…`, registrar a TV dela.
 
 ## Bloqueado
 
@@ -33,4 +35,4 @@ Nada. A TV só responde ao ADB ligada ([conectar](/runbooks/conectar-adb.md)).
 
 ## Espera decisão
 
-Reiniciar agora ou depois. Ficou de fora do escopo: desinstalar apps pouco usados e bloquear anúncios por DNS.
+Nada. Ficou de fora do escopo: desinstalar apps pouco usados e bloquear anúncios por DNS.

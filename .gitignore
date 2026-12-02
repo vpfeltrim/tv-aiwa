@@ -11,3 +11,6 @@ apks-da-tv/
 *.apk
 # clone de https://github.com/Gathin23/cleanyourtv (tem o próprio git)
 cleanyourtv/
+
+# dados lidos pelo kit (trazer de volta para analisar; contém a lista de apps da TV)
+kit-tv-mae/dados-*/

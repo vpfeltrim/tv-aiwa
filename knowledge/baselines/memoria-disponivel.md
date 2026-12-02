@@ -7,7 +7,7 @@ tags: [memoria, desempenho]
 status: stable
 generated:
   by: claude-code/claude-opus-5-5
-  at: 2026-12-02T19:55:00-03:00
+  at: 2026-12-02T20:00:00-03:00
 sources:
   - id: antes
     resource: "dados/antes-mem.txt (grep MemAvailable /proc/meminfo, 2026-12-02 19:08)"
@@ -18,7 +18,7 @@ sources:
 stale_after: 2027-01-02T00:00:00-03:00
 mem_janela:
   de: 2026-12-02T19:04:00-03:00
-  ate: 2026-12-02T19:48:00-03:00
+  ate: 2026-12-02T19:53:00-03:00
 ---
 
 # Métrica
@@ -33,6 +33,7 @@ mem_janela:
 | 2026-12-02 19:34, 13 min ligada | 749 MB | `tvlauncher` 189 MB, gms 90 MB, Crunchyroll 88 MB, YouTube 72 MB |
 | 19:45, antes dos 4 ajustes (24 min) | **647 MB** | `tvlauncher` **303 MB** |
 | 19:48, depois dos 4 ajustes (27 min) | **897 MB** | `com.gathin.tvhome` **44 MB**; maiores: system 106 MB, gms 103 MB |
+| 19:53, 1 min depois de reiniciar | **825 MB** | no reboot anterior, com o `tvlauncher`, eram 662 MB |
 
 # Como remedir
 

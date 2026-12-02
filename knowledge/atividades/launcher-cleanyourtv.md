@@ -7,7 +7,7 @@ tags: [launcher, cleanyourtv]
 status: stable
 generated:
   by: claude-code/claude-opus-5-5
-  at: 2026-12-02T19:55:00-03:00
+  at: 2026-12-02T20:00:00-03:00
 mem_status: concluido
 mem_autorizacao: /decisoes/2026-12-02-quatro-ajustes-aprovados.md
 mem_escopo: mudanca
@@ -39,6 +39,8 @@ Ganho: o launcher caiu de **303 MB** para **44 MB** de PSS (ver [Memória dispon
 
 # Em aberto
 
-- Não foi reiniciado depois da troca. O perfil avisa que o `setupwraith` pode tomar a Home depois de um reboot.
+- **Reboot conferido** (2026-12-02 19:51, com o OK do usuário): a Home continuou `com.gathin.tvhome`, os 15
+  apps seguiram desativados, o protetor continuou no relógio e o Wi-Fi voltou sozinho. O `setupwraith` não tomou a Home.
+- Para levar à TV de 32" da mãe: [kit da TV da mãe](/atividades/tv-mae-32.md).
 - Para desfazer: `pm enable com.google.android.tvlauncher` e `cmd package set-home-activity --user 0
   com.google.android.tvlauncher/.MainActivity`. O launcher novo pode continuar instalado.
