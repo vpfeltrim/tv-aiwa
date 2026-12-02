@@ -4,11 +4,12 @@ title: Trocar a tela inicial pelo launcher do CleanYourTV
 description: Compilar o launcher do CleanYourTV, instalar, testar e só então desativar o tvlauncher, o maior consumidor de memória.
 dono: process:memoria
 tags: [launcher, cleanyourtv]
-status: draft
+status: stable
 generated:
   by: claude-code/claude-opus-5-5
-  at: 2026-12-02T19:45:00-03:00
-mem_status: backlog
+  at: 2026-12-02T19:55:00-03:00
+mem_status: concluido
+mem_autorizacao: /decisoes/2026-12-02-quatro-ajustes-aprovados.md
 mem_escopo: mudanca
 ---
 
@@ -17,21 +18,27 @@ mem_escopo: mudanca
 O `com.google.android.tvlauncher` é o processo que mais usa memória: 317 MB de PSS logo depois de
 reiniciar e 189 MB em 2026-12-02 19:34 (ver [Memória disponível](/baselines/memoria-disponivel.md)).
 
-# O que já foi conferido
+# O que foi feito (2026-12-02 19:45–19:48)
 
-- `cleanyourtv/launcher` (clone local, fora do git) não pede permissão de INTERNET. Usa o Gradle 8.9
-  oficial com sha256, AGP 8.5.2 e minSdk 26; a TV é API 30.
-- Toolchain local: JDK 21, Android SDK em `~/Android/Sdk`.
-- A primeira compilação foi interrompida e ainda **não há APK**.
+1. Build local: `./gradlew assembleRelease` em `cleanyourtv/launcher` (commit `b3ba652` do CleanYourTV),
+   `app-release.apk` de 589 KB, sha256 `c66b7d28…a253`. Usa a chave de debug, como no projeto original.
+   Pede `ACCESS_NETWORK_STATE`/`ACCESS_WIFI_STATE`/`ACCESS_FINE_LOCATION` (nome do Wi-Fi), mas não INTERNET.
+2. Mesma ordem do `build-and-install.sh`, só com `adb`: `adb install -r`; `am start -W` com HOME →
+   `Status: ok`; `pm grant … ACCESS_FINE_LOCATION`; `cmd package compile -m speed -f`;
+   `pm disable-user --user 0 com.google.android.tvlauncher`; `cmd package set-home-activity --user 0
+   com.gathin.tvhome/.MainActivity` → `Success`; `pm revoke … WRITE_SECURE_SETTINGS`.
+3. Home resolve para `com.gathin.tvhome/.MainActivity`, e o botão Home do controle abre ele (print conferido:
+   relógio, Entradas, Wi-Fi, Configurações, Netflix/Prime Video/YouTube/Crunchyroll).
+4. Conferido: TV ao vivo (`tvcenter` sintonizou o canal 1297) e HDMI 1 (sessão `HDMIInputService/HW4`
+   pegou o hardware 4). Voltei a TV ao vivo para o canal 1297.
 
-# O que falta
+**`setupwraith` não foi desativado**, ao contrário do plano. Ele não aparece entre os candidatos a Home
+desta TV e, pelo perfil Síragon, pode ser necessário para o Chromecast, que o usuário quis manter.
 
-1. Build: `cd cleanyourtv/launcher && echo "sdk.dir=$HOME/Android/Sdk" > local.properties && ./gradlew assembleRelease`.
-2. O `build-and-install.sh` pede um venv Python. A alternativa é seguir a mesma ordem com `adb`:
-   instalar, rodar `am start -W` com HOME e conferir "Status: ok", rodar `cmd package set-home-activity`,
-   e só então desativar o `tvlauncher`. O `com.google.android.tungsten.setupwraith` fica por último,
-   porque pode tomar a Home (perfil Síragon).
-3. Conferir a Home, a TV ao vivo, o HDMI e a memória.
+Ganho: o launcher caiu de **303 MB** para **44 MB** de PSS (ver [Memória disponível](/baselines/memoria-disponivel.md)).
 
-Para desfazer: `pm enable com.google.android.tvlauncher` e `set-home-activity` dele.
-Espera a [reconfirmação](/decisoes/2026-12-02-quatro-ajustes-aprovados.md).
+# Em aberto
+
+- Não foi reiniciado depois da troca. O perfil avisa que o `setupwraith` pode tomar a Home depois de um reboot.
+- Para desfazer: `pm enable com.google.android.tvlauncher` e `cmd package set-home-activity --user 0
+  com.google.android.tvlauncher/.MainActivity`. O launcher novo pode continuar instalado.

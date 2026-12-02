@@ -1,13 +1,13 @@
 ---
 type: Decisao
 title: Quatro ajustes aprovados — protetor de tela, cache, animações e launcher
-description: O usuário aprovou quatro ajustes em 2026-12-02, mas interrompeu no meio; antes de aplicar, reconfirmar quais seguem.
+description: O usuário aprovou e depois reconfirmou os quatro ajustes (protetor de tela, cache, animações e launcher) em 2026-12-02.
 dono: human:vitware
 tags: [otimizacao, launcher]
-status: draft
+status: stable
 generated:
   by: claude-code/claude-opus-5-5
-  at: 2026-12-02T19:45:00-03:00
+  at: 2026-12-02T19:55:00-03:00
 ---
 
 # A decisão
@@ -19,9 +19,11 @@ Em 2026-12-02 o usuário aprovou:
 3. [Animações em 0.5](/atividades/animacoes-0-5.md)
 4. [Launcher do CleanYourTV](/atividades/launcher-cleanyourtv.md)
 
-Ele interrompeu no meio da compilação do launcher para mudar o projeto de pasta. **A aprovação precisa
-ser reconfirmada** (quais itens, de 1 a 4) antes de aplicar; quando ele responder, este arquivo passa
-para `stable` com os itens confirmados.
+Ele interrompeu no meio da compilação do launcher para mudar o projeto de pasta e **reconfirmou os
+itens 1 a 4** em 2026-12-02, por volta das 19:55 ("Itens 1 a 4").
+
+Os quatro foram aplicados e conferidos às 19:48. Mudança no plano: o `setupwraith` ficou ativo
+(ver [launcher](/atividades/launcher-cleanyourtv.md)).
 
 ## Regras de aplicação
 

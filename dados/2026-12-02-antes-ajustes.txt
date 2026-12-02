@@ -1,0 +1,58 @@
+# Valores da TV antes dos 4 ajustes — 2026-12-02T19:45:12-03:00
+uptime:  19:45:12 up 24 min,  0 users,  load average: 54.38, 51.18, 32.26
+## secure (protetor de tela)
+secure screensaver_enabled=1
+secure screensaver_components=com.google.android.backdrop/.Backdrop
+secure screensaver_default_component=com.google.android.backdrop/.Backdrop
+secure screensaver_activate_on_sleep=1
+secure screensaver_activate_on_dock=1
+secure sleep_timeout=86400000
+system screen_off_timeout=300000
+## global (animações)
+global window_animation_scale=1.0
+global transition_animation_scale=1.0
+global animator_duration_scale=0.6
+## home
+com.google.android.tvlauncher/.MainActivity
+## pacotes desativados
+package:android.autoinstalls.config.ktc.pai
+package:com.android.printspooler
+package:com.android.wallpaperbackup
+package:com.cltv.fast
+package:com.google.android.backdrop
+package:com.google.android.feedback
+package:com.google.android.marvin.talkback
+package:com.google.android.partnersetup
+package:com.google.android.play.games
+package:com.google.android.syncadapters.calendar
+package:com.google.android.tvrecommendations
+package:com.google.android.videos
+package:fusion.android.tv.demo
+package:tv.anoki.acr.controller
+## memória
+MemTotal:        1830712 kB
+MemAvailable:     647312 kB
+SwapFree:         250224 kB
+## disco
+/dev/block/dm-15 4.0G  3.6G  284M  93% /data/user/0
+Data-Free: 290460K / 4196896K total = 6% free
+App Size: 1942798336
+App Data Size: 1056292864
+App Cache Size: 357220352
+App Sizes: [8192,118784,114438144,57253888,65536,8192,266240,77824,61440,65536,57344,126414848,61440,57344,27901952,57344,61440,61440,12288,61440,30040064,466944,73728,31043584,8192,87183360,61440,69632,61440,5926912,65536,512000,75403264,8192,61440,12288,65536,57344,61440,126976,12288,991232,65536,38985728,65536,61440,8192,57344,57344,90112,57344,12288,8192,65536,61440,65536,65536,153649152,8192,14548992,65536,8192,12288,12288,25489408,120467456,12288,65536,5554176,475136,274812928,65536,99631104,8192,81920,65536,34435072,57344,95772672,139264,8192,12288,77824,5181440,65536,69632,8192,65536,77824,58445824,69632,61440,57344,8192,65536,8192,8192,212992,58175488,57344,57344,73728,65536,61440,393216,69632,65536,6914048,57344,61440,1507328,12288,12288,19992576,89296896,99786752,847872,61440,73728,131375104,44675072,12288]
+App Data Sizes: [57344,73728,1462272,10706944,61440,57344,315392,163840,81920,77824,61440,85192704,61440,61440,8007680,61440,114688,1183744,61440,114688,35606528,81920,114688,1126400,57344,15900672,61440,5206016,61440,180224,61440,131072,61440,57344,57344,61440,61440,61440,73728,86016,61440,155648,61440,19972096,77824,69632,57344,61440,61440,61440,61440,61440,57344,65536,61440,61440,61440,80019456,57344,1261568,61440,57344,61440,61440,68026368,2584576,61440,106496,143360,126976,180011008,503808,218308608,57344,163840,94208,27660288,61440,2174976,61440,57344,61440,61440,700416,61440,65536,57344,61440,135168,44089344,69632,61440,61440,57344,61440,57344,57344,77824,27463680,61440,61440,86016,61440,98304,1589248,61440,61440,237568,69632,61440,163840,61440,61440,1519616,421888,31838208,708608,937984,61440,97517568,77287424,61440]
+## top PSS
+Total PSS by process:
+    302,668K: com.google.android.tvlauncher (pid 1816 / activities)
+     89,481K: system (pid 782)
+     80,650K: com.google.android.gms (pid 1486)
+     65,421K: com.google.android.youtube.tv (pid 3576)
+     63,991K: com.android.tv.settings (pid 5885)
+     45,382K: com.crunchyroll.crunchyroid (pid 4727)
+     37,773K: com.google.android.katniss:interactor (pid 1623)
+     37,197K: dtv_svc (pid 743)
+     36,216K: com.netflix.ninja (pid 2754)
+     30,897K: org.videolan.vlc (pid 4845)
+     28,131K: com.mediatek.tv.service (pid 1191)
+     28,110K: com.google.android.apps.mediashell (pid 2323)
+     23,530K: com.alphainventor.filemanager (pid 4825)
